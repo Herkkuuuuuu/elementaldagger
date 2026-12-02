@@ -1,0 +1,9 @@
+name: ElementalDaggers
+version: 1.0.0
+main: com.example.daggers.ElementalDaggers
+api-version: '1.21'
+commands:
+  givedagger:
+    description: Gives an elemental dagger
+    usage: /givedagger <fire|frost|water|earth>
+    permission: daggers.admin
