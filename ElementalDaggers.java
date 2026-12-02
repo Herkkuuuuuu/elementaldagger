@@ -47,7 +47,6 @@ public class ElementalDaggers extends JavaPlugin implements Listener {
         getServer().getPluginManager().registerEvents(this, this);
         Objects.requireNonNull(getCommand("givedagger")).setExecutor(this);
 
-        // Passive loop running every 1 second (20 ticks)
         new BukkitRunnable() {
             @Override
             public void run() {
@@ -149,8 +148,6 @@ public class ElementalDaggers extends JavaPlugin implements Listener {
         meta.setUnbreakable(true);
         meta.addItemFlags(ItemFlag.HIDE_UNBREAKABLE, ItemFlag.HIDE_ATTRIBUTES);
 
-        // Base player attack damage is 1.0 (+3.0 = 4.0 total damage)
-        // Base player attack speed is 4.0 (-1.2 = 2.8 attack speed, much faster than a sword's 1.6)
         meta.addAttributeModifier(Attribute.ATTACK_DAMAGE, new AttributeModifier(
                 new NamespacedKey(this, "dagger_damage"), 3.0, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.MAINHAND));
         meta.addAttributeModifier(Attribute.ATTACK_SPEED, new AttributeModifier(
@@ -213,7 +210,6 @@ public class ElementalDaggers extends JavaPlugin implements Listener {
                 player.getWorld().playSound(target.getLocation(), Sound.BLOCK_POWDER_SNOW_STEP, 1.5f, 0.8f);
                 player.sendMessage(Component.text("Froze " + target.getName() + " for 10 seconds!", NamedTextColor.AQUA));
 
-                // 10 seconds (200 ticks) of powdered snow freeze ticks + slowness
                 new BukkitRunnable() {
                     int ticks = 0;
 
@@ -240,7 +236,6 @@ public class ElementalDaggers extends JavaPlugin implements Listener {
                 player.getWorld().playSound(target.getLocation(), Sound.ENTITY_PLAYER_SPLASH, 1.0f, 0.7f);
                 player.sendMessage(Component.text("Drowning " + target.getName() + " for 10 seconds!", NamedTextColor.BLUE));
 
-                // 10 seconds (200 ticks) of forced drowning on dry land
                 target.setRemainingAir(0);
                 new BukkitRunnable() {
                     int ticks = 0;
@@ -253,7 +248,6 @@ public class ElementalDaggers extends JavaPlugin implements Listener {
                         }
                         target.setRemainingAir(0);
                         target.getWorld().spawnParticle(Particle.BUBBLE, target.getLocation().add(0, 1.5, 0), 8, 0.3, 0.3, 0.3, 0.02);
-                        // Deal 2 drowning damage every 20 ticks (1 second)
                         if (ticks % 20 == 0) {
                             target.damage(2.0, player);
                         }
@@ -265,7 +259,6 @@ public class ElementalDaggers extends JavaPlugin implements Listener {
                 activated = true;
                 player.getWorld().playSound(player.getLocation(), Sound.ENTITY_IRON_GOLEM_REPAIR, 1.0f, 0.6f);
                 player.getWorld().spawnParticle(Particle.BLOCK, player.getLocation().add(0, 1, 0), 40, 0.5, 0.5, 0.5, Material.DIRT.createBlockData());
-                // Strength III (amplifier 2) for 20 seconds (400 ticks)
                 player.addPotionEffect(new PotionEffect(PotionEffectType.STRENGTH, 400, 2));
                 player.sendMessage(Component.text("Earth Ultimate activated! Strength III for 20 seconds.", NamedTextColor.DARK_GREEN));
             }
